@@ -7,6 +7,8 @@ import { UpcomingEventsMapCard } from '@/components/dashboard/upcoming-events-ma
 import { TopSourcesCard } from '@/components/dashboard/top-sources-card';
 import { RecentProjectsCard } from '@/components/dashboard/recent-projects-card';
 import { DollarSign, Calendar, AlertTriangle, CheckSquare } from 'lucide-react';
+import { SearchPanel } from '@/components/search-panel';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 
 export default function DashboardPage() {
   return (
@@ -44,6 +46,16 @@ export default function DashboardPage() {
           <RecentProjectsCard />
         </div>
       </div>
+
+      {/* Codebase Semantic Search */}
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle>Codebase Semantic Search</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <SearchPanel />
+        </CardContent>
+      </Card>
     </div>
   );
 }

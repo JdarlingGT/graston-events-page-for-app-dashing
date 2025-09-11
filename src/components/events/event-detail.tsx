@@ -231,9 +231,15 @@ export function EventDetail({ eventId }: EventDetailProps) {
           </Card>
 
           {inDangerZone && (
-            <div className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5" />
-              Danger Zone: Enrollment is below the minimum viable threshold.
+            <div className="p-4 rounded-lg bg-gradient-to-r from-red-500 to-red-700 text-white flex items-center gap-4">
+              <AlertTriangle className="h-6 w-6" />
+              <div className="flex-1">
+                <span className="font-bold">Danger Zone:</span> {event.enrollment.current} enrolled / {event.enrollment.minViable} required ({((event.enrollment.current / event.enrollment.minViable) * 100).toFixed(0)}%)
+                <Progress value={(event.enrollment.current / event.enrollment.minViable) * 100} className="mt-2" />
+              </div>
+              <div className="tooltip" data-tooltip="Danger Zone: This event may be canceled if enrollment is below the minimum viable threshold.">
+                <span className="sr-only">Tooltip</span>
+              </div>
             </div>
           )}
 
@@ -374,4 +380,11 @@ export function EventDetail({ eventId }: EventDetailProps) {
             This action cannot be undone. This will permanently delete the event "{event.title}".
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}

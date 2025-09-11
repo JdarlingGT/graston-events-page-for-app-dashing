@@ -17,6 +17,9 @@ interface StudentRow {
   email: string;
   evaluationStatus: string;
   instrumentPurchase?: boolean;
+  orderId: number;
+  voucher: string;
+  progress: number;
 }
 
 export function StudentTable({ eventId, eventDate, showInstrumentColumn = false }: StudentTableProps) {
@@ -34,6 +37,18 @@ export function StudentTable({ eventId, eventDate, showInstrumentColumn = false 
     { key: 'name', label: 'Name' },
     { key: 'email', label: 'Email' },
     { key: 'evaluationStatus', label: 'Evaluation Status' },
+    { key: 'orderId', label: 'WooCommerce Order #', render: (row: any) => (
+      <a href={`/wp-admin/post.php?post=${row.orderId}&action=edit`} target="_blank" rel="noopener noreferrer">
+        {row.orderId}
+      </a>
+    )},
+    { key: 'voucher', label: 'Voucher Used', render: (row: any) => row.voucher || '—' },
+    { key: 'progress', label: 'LearnDash Progress', render: (row: any) => (
+      <div className="flex items-center">
+        <Progress value={row.progress} className="w-full" />
+        <span className="ml-2">{row.progress}%</span>
+      </div>
+    )},
   ];
 
   if (showInstrumentColumn) {

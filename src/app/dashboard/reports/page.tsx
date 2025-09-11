@@ -11,6 +11,8 @@ import { SalesRepLeaderboard } from '@/components/dashboard/crm/sales-rep-leader
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Skeleton } from '@/components/ui/skeleton';
+import StatsCard from "@/components/dashboard/StatsCard";
+import { FaUsers, FaChartLine } from "react-icons/fa";
 
 interface FunnelData {
   stages: Array<{ stage: string; count: number }>;
@@ -92,6 +94,22 @@ export default function ReportsPage() {
         </TabsList>
         <TabsContent value="key-metrics" className="mt-4">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <StatsCard
+                title="Total Users"
+                value="1,234"
+                icon={<FaUsers className="text-primary" size={20} />}
+                trend="12% from last month"
+                trendUp
+              />
+              <StatsCard
+                title="Revenue"
+                value="$45,678"
+                icon={<FaChartLine className="text-success" size={20} />}
+                trend="5% from last month"
+                trendUp
+              />
+            </div>
             <div className="lg:col-span-2">
               <SalesOverviewChart />
             </div>
